@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: drinkshop-postgres
+    environment:
+      POSTGRES_DB: drinkshop
+      POSTGRES_USER: drinkshop
+      POSTGRES_PASSWORD: drinkshop
+    ports:
+      - "5433:5432"
+    volumes:
+      - drinkshop-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U drinkshop -d drinkshop"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  drinkshop-pg:
